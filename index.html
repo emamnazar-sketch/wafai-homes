@@ -440,9 +440,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 
 <script>
 var listings=[
- ["Single-Story Home on 0.60 Acres","7806 Antelope Rd","Citrus Heights",725000,4,3,2694,"Active","images/listing-antelope-rd.jpg","Single-story home on about 0.60 acres with two game room/office spaces with separate entrances, a workshop, an RV cover, and a fenced front yard with an automatic gate. Flexible live-work potential under the reported RD-2 zoning — buyer to verify. MLS #226094676."],
- ["Pool Home in Rancho Murieta South","15347 Abierto Dr","Rancho Murieta",749000,4,2,2000,"Active","images/listing-abierto-dr.jpg","Single-story home on about 0.44 acres behind the guarded gates of Rancho Murieta South — pool with rock waterfall, large deck, refreshed interior, and a finished 3-car garage. Offered with a $10,000 seller credit toward buyer closing costs. MLS #226137368."],
- ["Updated Single-Story Home","6824 Lumry St","North Highlands",359000,3,1,901,"Active","images/listing-lumry-st.jpg","Recently updated 3-bedroom single-story home with fresh paint inside and out, kitchen and bath updates, new bedroom carpet, and a spacious backyard with mature shade trees. MLS #226139491."],
+ ["Single-Story Home on 0.60 Acres","7806 Antelope Rd","Citrus Heights",725000,4,3,2694,"Active","images/listing-antelope-rd.jpg","Single-story home on about 0.60 acres with two game room/office spaces with separate entrances, a workshop, an RV cover, and a fenced front yard with an automatic gate. Flexible live-work potential under the reported RD-2 zoning — buyer to verify. MLS #226094676.","https://www.zillow.com/homedetails/7806-Antelope-Rd-Citrus-Heights-CA-95610/26007684_zpid/"],
+ ["Pool Home in Rancho Murieta South","15347 Abierto Dr","Rancho Murieta",749000,4,2,2000,"Active","images/listing-abierto-dr.jpg","Single-story home on about 0.44 acres behind the guarded gates of Rancho Murieta South — pool with rock waterfall, large deck, refreshed interior, and a finished 3-car garage. Offered with a $10,000 seller credit toward buyer closing costs. MLS #226137368.","https://www.zillow.com/homedetails/15347-Abierto-Dr-Rancho-Murieta-CA-95683/59374336_zpid/"],
+ ["Updated Single-Story Home","6824 Lumry St","North Highlands",359000,3,1,901,"Active","images/listing-lumry-st.jpg","Recently updated 3-bedroom single-story home with fresh paint inside and out, kitchen and bath updates, new bedroom carpet, and a spacious backyard with mature shade trees. MLS #226139491.","https://www.zillow.com/homedetails/6824-Lumry-St-North-Highlands-CA-95660/25959954_zpid/"],
  ["Modern Craftsman in Midtown","1423 Q Street","Midtown",649000,3,2,1820,"Active","images/listing-1.jpg","Stunning craftsman-style home in the heart of Midtown Sacramento."],
  ["Luxury Estate with Pool","4821 Oak Run Drive","Folsom",1150000,5,4,4200,"Active","images/listing-2.jpg","Breathtaking estate overlooking Folsom Lake with resort-style backyard."],
  ["New Build in West Park","3210 Vineyard Blvd","Roseville",725000,4,3,2650,"Active","images/listing-3.jpg","Brand new energy-efficient home in Roseville's premier West Park community."],
@@ -454,7 +454,11 @@ var listings=[
 ];
 document.getElementById('listingGrid').innerHTML=listings.map(function(L){
  var badge=L[7]==='Pending'?'badge orange':(L[7]==='Pocket Listing'?'badge gold':'badge');
- return '<article class="card listing"><img loading="lazy" decoding="async" src="'+L[8]+'" alt="'+L[0]+' — home in '+L[2]+', California"/><div class="body"><span class="'+badge+'">'+L[7]+'</span><div class="price" style="margin-top:8px">$'+L[3].toLocaleString()+'</div><h3 style="font-size:1.15rem">'+L[0]+'</h3><p class="specs">'+L[4]+' bd · '+L[5]+' ba · '+L[6].toLocaleString()+' sq ft<br/>'+L[1]+', '+L[2]+', CA</p><p style="font-size:.93rem">'+L[9]+'</p><a href="tel:+15303016691"><b>Ask Mohammad →</b></a></div></article>';}).join('');
+ var img='<img loading="lazy" decoding="async" src="'+L[8]+'" alt="'+L[0]+' — home in '+L[2]+', California"/>';
+ var title=L[0];
+ var viewLink='';
+ if(L[10]){img='<a href="'+L[10]+'" target="_blank" rel="noopener">'+img+'</a>';title='<a href="'+L[10]+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+L[0]+'</a>';viewLink='<br/><a href="'+L[10]+'" target="_blank" rel="noopener"><b>View on Zillow →</b></a>';}
+ return '<article class="card listing">'+img+'<div class="body"><span class="'+badge+'">'+L[7]+'</span><div class="price" style="margin-top:8px">$'+L[3].toLocaleString()+'</div><h3 style="font-size:1.15rem">'+title+'</h3><p class="specs">'+L[4]+' bd · '+L[5]+' ba · '+L[6].toLocaleString()+' sq ft<br/>'+L[1]+', '+L[2]+', CA</p><p style="font-size:.93rem">'+L[9]+'</p><a href="tel:+15303016691"><b>Ask Mohammad →</b></a>'+viewLink+'</div></article>';}).join('');
 
 var reviews=[
  ["Sarah & Mike T.","Folsom · Buyer","Mohammad was absolutely incredible. He knew the Folsom market inside and out, helped us find our dream home and negotiated $25k under asking during the April inventory surge. We couldn't be happier!"],
