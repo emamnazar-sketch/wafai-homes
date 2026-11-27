@@ -457,7 +457,7 @@ document.getElementById('listingGrid').innerHTML=listings.map(function(L){
  var img='<img loading="lazy" decoding="async" src="'+L[8]+'" alt="'+L[0]+' — home in '+L[2]+', California"/>';
  var title=L[0];
  var viewLink='';
- if(L[10]){img='<a href="'+L[10]+'" target="_blank" rel="noopener">'+img+'</a>';title='<a href="'+L[10]+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+L[0]+'</a>';viewLink='<br/><a href="'+L[10]+'" target="_blank" rel="noopener"><b>View on Zillow →</b></a>';}
+ if(L[10]){img='<a href="'+L[10]+'" target="_blank" rel="noopener">'+img+'</a>';title='<a href="'+L[10]+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+L[0]+'</a>';viewLink='<br/><a href="'+L[10]+'" target="_blank" rel="noopener"><b>View Details →</b></a>';}
  return '<article class="card listing">'+img+'<div class="body"><span class="'+badge+'">'+L[7]+'</span><div class="price" style="margin-top:8px">$'+L[3].toLocaleString()+'</div><h3 style="font-size:1.15rem">'+title+'</h3><p class="specs">'+L[4]+' bd · '+L[5]+' ba · '+L[6].toLocaleString()+' sq ft<br/>'+L[1]+', '+L[2]+', CA</p><p style="font-size:.93rem">'+L[9]+'</p><a href="tel:+15303016691"><b>Ask Mohammad →</b></a>'+viewLink+'</div></article>';}).join('');
 
 var reviews=[
